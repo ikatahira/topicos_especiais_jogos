@@ -2,806 +2,109 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tópicos Especiais em Jogos Digitais — IJD-038</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#12100b;
-    --panel:#1b170f;
-    --panel-2:#211c12;
-    --ink:#ede6d6;
-    --muted:#9c8f76;
-    --line:#33291a;
-    --green:#6fa05d;
-    --green-soft:#6fa05d33;
-    --amber:#e3a23c;
-    --amber-soft:#e3a23c33;
-    --teal:#4c93a6;
-    --teal-soft:#4c93a633;
-    --rose:#c1603a;
-    --rose-soft:#c1603a33;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:
-      radial-gradient(1200px 600px at 15% -10%, #1d1a10 0%, transparent 60%),
-      repeating-linear-gradient(90deg, #16130d 0px, #16130d 1px, transparent 1px, transparent 64px),
-      var(--bg);
-    color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
-    line-height:1.6;
-    min-height:100vh;
-  }
-
-  a{color:inherit;}
-
-  :focus-visible{
-    outline:2px solid var(--amber);
-    outline-offset:3px;
-  }
-
-  .mono{font-family:'IBM Plex Mono', monospace;}
-
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
-
-  /* ---------- HEADER ---------- */
-  header{padding:56px 0 40px;border-bottom:1px solid var(--line);}
-
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.78rem;
-    letter-spacing:.18em;
-    color:var(--green);
-    text-transform:uppercase;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:8px;height:8px;border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 0 3px var(--green-soft);
-  }
-
-  h1{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:700;
-    font-size:clamp(1.9rem, 4.2vw, 3.1rem);
-    letter-spacing:-.01em;
-    max-width:16ch;
-  }
-
-  .tagline{
-    margin-top:14px;
-    color:var(--muted);
-    font-size:1.05rem;
-    max-width:52ch;
-  }
-  .tagline strong{color:var(--ink);font-weight:600;}
-
-  .stat-strip{
-    margin-top:36px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-  }
-  .stat{
-    background:var(--panel);
-    padding:16px 18px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-  }
-  .stat .label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.68rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
-  .stat .value{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.05rem;
-    font-weight:600;
-    color:var(--ink);
-    display:flex;
-    align-items:baseline;
-    gap:6px;
-  }
-  .stat .value::before{
-    content:"";
-    width:6px;height:6px;border-radius:50%;
-    background:var(--amber);
-    display:inline-block;
-    margin-right:2px;
-  }
-
-  /* ---------- SEASON TIMELINE (signature element) ---------- */
-  .season{
-    padding:52px 0 12px;
-  }
-  .season-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:22px;
-  }
-  .season-head h2{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.05rem;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-  }
-  .season-head span{
-    font-size:.85rem;
-    color:var(--muted);
-  }
-
-  .track{
-    position:relative;
-    display:grid;
-    grid-template-columns:repeat(20, 1fr);
-    gap:3px;
-    height:64px;
-    margin-bottom:10px;
-  }
-  .tick{
-    position:relative;
-    border-radius:3px;
-    cursor:default;
-    transition:transform .15s ease, filter .15s ease;
-  }
-  .tick:hover, .tick:focus-visible{
-    transform:scaleY(1.12);
-    filter:brightness(1.25);
-  }
-  .tick.m1{background:linear-gradient(180deg, var(--green), #4c7440);}
-  .tick.m2{background:linear-gradient(180deg, var(--amber), #b87a26);}
-  .tick.m3{background:linear-gradient(180deg, var(--teal), #35707f);}
-  .tick.m4{background:linear-gradient(180deg, var(--rose), #954a2b);}
-
-  .track-labels{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:3px;
-    margin-bottom:8px;
-  }
-  .track-labels div{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.68rem;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    padding:6px 2px 0;
-  }
-  .track-labels .m1{color:var(--green);}
-  .track-labels .m2{color:var(--amber);}
-  .track-labels .m3{color:var(--teal);}
-  .track-labels .m4{color:var(--rose);}
-
-  .season-caption{
-    color:var(--muted);
-    font-size:.85rem;
-    margin-top:6px;
-  }
-
-  /* ---------- PANELS: objetivos / ementa / toolkit ---------- */
-  .panels{
-    display:grid;
-    grid-template-columns:1.2fr 1fr;
-    gap:24px;
-    padding:48px 0;
-    border-bottom:1px solid var(--line);
-  }
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:26px 28px;
-  }
-  .panel h3{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.82rem;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--green);
-    margin-bottom:14px;
-  }
-  .panel p{color:var(--ink);opacity:.92;font-size:.98rem;}
-  .panel p + p{margin-top:10px;}
-
-  .toolkit-list{
-    list-style:none;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-  }
-  .toolkit-list li{
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-    padding:12px 14px;
-    background:var(--panel-2);
-    border-radius:8px;
-    border-left:3px solid var(--amber);
-  }
-  .toolkit-list li:nth-child(2){border-left-color:var(--teal);}
-  .toolkit-list li:nth-child(3){border-left-color:var(--rose);}
-  .toolkit-list .glyph{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.95rem;
-    color:var(--amber);
-    line-height:1.4;
-  }
-  .toolkit-list li:nth-child(2) .glyph{color:var(--teal);}
-  .toolkit-list li:nth-child(3) .glyph{color:var(--rose);}
-  .toolkit-list .txt strong{display:block;font-size:.92rem;margin-bottom:2px;}
-  .toolkit-list .txt span{font-size:.85rem;color:var(--muted);}
-
-  /* ---------- MODULES ---------- */
-  .modules{padding:48px 0 72px;}
-  .modules > h2{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.05rem;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    margin-bottom:28px;
-  }
-
-  .modules-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:22px;
-  }
-
-  .module-card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:24px 24px 22px;
-    display:flex;
-    flex-direction:column;
-    position:relative;
-    overflow:hidden;
-  }
-  .module-card::before{
-    content:"";
-    position:absolute;
-    top:0;left:0;right:0;
-    height:3px;
-  }
-  .module-card.c1::before{background:var(--green);}
-  .module-card.c2::before{background:var(--amber);}
-  .module-card.c3::before{background:var(--teal);}
-  .module-card.c4::before{background:var(--rose);}
-
-  .module-head{
-    display:flex;
-    align-items:flex-start;
-    gap:14px;
-    margin-bottom:6px;
-  }
-  .module-num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.72rem;
-    letter-spacing:.1em;
-    color:var(--muted);
-  }
-  .module-head h4{
-    font-size:1.12rem;
-    font-weight:600;
-    margin-top:2px;
-  }
-
-  .module-card.c1 .module-num{color:var(--green);}
-  .module-card.c2 .module-num{color:var(--amber);}
-  .module-card.c3 .module-num{color:var(--teal);}
-  .module-card.c4 .module-num{color:var(--rose);}
-
-  .applied-note{
-    font-size:.86rem;
-    color:var(--muted);
-    background:var(--panel-2);
-    border-radius:7px;
-    padding:10px 12px;
-    margin:14px 0 16px;
-    line-height:1.5;
-  }
-  .applied-note b{color:var(--ink);font-weight:600;}
-
-  .weeks-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:auto;}
-  .weeks-list a{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 10px;
-    border-radius:6px;
-    text-decoration:none;
-    color:var(--ink);
-    font-size:.88rem;
-    transition:background .15s ease, padding-left .15s ease;
-    border-left:2px solid transparent;
-  }
-  .weeks-list a:hover, .weeks-list a:focus-visible{
-    background:var(--panel-2);
-    padding-left:14px;
-  }
-  .module-card.c1 .weeks-list a:hover{border-left-color:var(--green);}
-  .module-card.c2 .weeks-list a:hover{border-left-color:var(--amber);}
-  .module-card.c3 .weeks-list a:hover{border-left-color:var(--teal);}
-  .module-card.c4 .weeks-list a:hover{border-left-color:var(--rose);}
-
-  .week-num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.76rem;
-    color:var(--muted);
-    min-width:34px;
-  }
-
-  table.eval{width:100%;border-collapse:collapse;font-size:.9rem;}
-  table.eval th, table.eval td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
-  table.eval th{
-    font-family:'IBM Plex Mono', monospace;font-size:.72rem;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  }
-  table.eval tr:last-child td{border-bottom:none;}
-  table.eval td.peso{font-family:'IBM Plex Mono', monospace;color:var(--amber);white-space:nowrap;}
-
-  /* ---------- BIBLIOGRAPHY ---------- */
-  .biblio{padding:8px 0 56px;}
-  .biblio > h2{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.05rem;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    margin-bottom:22px;
-    color:var(--teal);
-  }
-  .biblio-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:22px;
-  }
-  .biblio .panel h3{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.78rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--teal);
-    margin-bottom:14px;
-  }
-  .ref-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
-  .ref-list li{
-    font-size:.9rem;
-    color:var(--ink);
-    opacity:.92;
-    padding-left:16px;
-    position:relative;
-    line-height:1.55;
-  }
-  .ref-list li::before{
-    content:"—";
-    position:absolute;
-    left:0;
-    color:var(--muted);
-  }
-  .ref-list em{font-style:italic;color:var(--ink);}
-  .biblio-note{
-    margin-top:18px;
-    font-size:.85rem;
-    color:var(--muted);
-    max-width:70ch;
-  }
-  @media (max-width: 760px){
-    .biblio-grid{grid-template-columns:1fr;}
-  }
-
-  .ref-list a:hover{color:var(--amber) !important;}
-  .axis-tag{
-    display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.66rem;
-    letter-spacing:.04em;
-    padding:2px 8px;
-    border-radius:20px;
-    margin-left:6px;
-    white-space:nowrap;
-  }
-  .axis-precisao{background:#6fa05d33;color:var(--green);}
-  .axis-ia{background:#4c93a633;color:var(--teal);}
-  .axis-sust{background:#e3a23c33;color:var(--amber);}
-  .axis-cadeia{background:#c1603a33;color:var(--rose);}
-  .axis-prod{background:#9c8f7633;color:var(--muted);}
-
-  /* ---------- FOOTER ---------- */
-  footer{
-    border-top:1px solid var(--line);
-    padding:28px 0 40px;
-    color:var(--muted);
-    font-size:.84rem;
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  footer .mono{color:var(--muted);}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .tick, .weeks-list a{transition:none;}
-  }
-
-  @media (max-width: 860px){
-    .panels{grid-template-columns:1fr;}
-  }
-  @media (max-width: 620px){
-    .track{grid-template-columns:repeat(10, 1fr);grid-auto-rows:28px;}
-    .track-labels{grid-template-columns:1fr;gap:2px;}
-    .track-labels div{padding-top:0;}
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tópicos Especiais em Jogos Digitais | IJD038 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
 </head>
 <body>
-
-  <div class="wrap">
-    <header>
-      <div class="eyebrow">IJD-038 · FATEC Ourinhos · Centro Paula Souza</div>
-      <h1>Tópicos Especiais em Jogos Digitais</h1>
-      <p class="tagline">6º semestre, trilha 2026: <strong>gamificação aplicada ao agronegócio</strong> — do conceito ao <strong>Projeto Agro 2026</strong> (quiz-simulador para um cliente real), combinando motores de jogos com kits Arduino e sensores.</p>
-
-      <div class="stat-strip">
-        <div class="stat"><span class="label">Código</span><span class="value">IJD-038</span></div>
-        <div class="stat"><span class="label">Carga horária</span><span class="value">80 aulas · 4h/sem</span></div>
-        <div class="stat"><span class="label">Semestre</span><span class="value">6º</span></div>
-        <div class="stat"><span class="label">Duração</span><span class="value">20 semanas</span></div>
-      </div>
-    </header>
-
-    <section class="season">
-      <div class="season-head">
-        <h2 class="mono">Safra do semestre — semana 1 a 20</h2>
-        <span class="mono">passe o cursor para ver o tema de cada semana</span>
-      </div>
-
-      <div class="track">
-        <div class="tick m1" title="Semana 1 · Introdução à Gamificação" tabindex="0"></div>
-        <div class="tick m1" title="Semana 2 · Psicologia e Motivação" tabindex="0"></div>
-        <div class="tick m1" title="Semana 3 · Mecânicas de Jogo" tabindex="0"></div>
-        <div class="tick m1" title="Semana 4 · Dinâmicas e Estéticas" tabindex="0"></div>
-        <div class="tick m1" title="Semana 5 · Elementos de Gamificação" tabindex="0"></div>
-        <div class="tick m2" title="Semana 6 · Gamificação Educacional" tabindex="0"></div>
-        <div class="tick m2" title="Semana 7 · Gamificação Corporativa" tabindex="0"></div>
-        <div class="tick m2" title="Semana 8 · Design de Sistemas Gamificados" tabindex="0"></div>
-        <div class="tick m2" title="Semana 9 · Métricas e Análise" tabindex="0"></div>
-        <div class="tick m2" title="Semana 10 · Casos de Sucesso" tabindex="0"></div>
-        <div class="tick m3" title="Semana 11 · Cloud Gaming" tabindex="0"></div>
-        <div class="tick m3" title="Semana 12 · Ray Tracing e Gráficos Next-Gen" tabindex="0"></div>
-        <div class="tick m3" title="Semana 13 · IA Procedural" tabindex="0"></div>
-        <div class="tick m3" title="Semana 14 · Blockchain e NFTs" tabindex="0"></div>
-        <div class="tick m3" title="Semana 15 · Metaverso e Mundos Virtuais" tabindex="0"></div>
-        <div class="tick m4" title="Semana 16 · Princípios de Motion Design" tabindex="0"></div>
-        <div class="tick m4" title="Semana 17 · Animação de UI/UX" tabindex="0"></div>
-        <div class="tick m4" title="Semana 18 · Motion Graphics para Jogos" tabindex="0"></div>
-        <div class="tick m4" title="Semana 19 · Desenvolvimento do Projeto" tabindex="0"></div>
-        <div class="tick m4" title="Semana 20 · Apresentação Final" tabindex="0"></div>
-      </div>
-
-      <div class="track-labels">
-        <div class="m1">01 · Fundamentos</div>
-        <div class="m2">02 · Aplicada</div>
-        <div class="m3">03 · Tecnologias</div>
-        <div class="m4">04 · Motion + Projeto</div>
-      </div>
-      <p class="season-caption">Do plantio da teoria (Módulo 1) à colheita do protótipo (Módulo 4) — feito para apresentar o agronegócio a estudantes do ensino médio e visitantes de eventos.</p>
-    </section>
-
-    <section class="panels">
-      <div class="panel">
-        <h3>Objetivos &amp; ementa</h3>
-        <p>Identificar e compreender tecnologias emergentes e tendências de mercado na área de Jogos Digitais.</p>
-        <p>Gamificação: teoria e prática. Gamificação educacional e empresarial. Estudos de tecnologias emergentes em jogos digitais. Motion Design.</p>
-      </div>
-
-      <div class="panel">
-        <h3>Ferramentas desta trilha</h3>
-        <ul class="toolkit-list">
-          <li>
-            <span class="glyph">▣</span>
-            <span class="txt"><strong>Motores de jogos digitais</strong><span>Unity, Blender e Construct — já dominados desde semestres anteriores, prontos pra produção.</span></span>
-          </li>
-          <li>
-            <span class="glyph">◈</span>
-            <span class="txt"><strong>Kits Arduino + sensores</strong><span>Novidade real da turma — é aqui que o tempo de ensino se concentra.</span></span>
-          </li>
-          <li>
-            <span class="glyph">⌬</span>
-            <span class="txt"><strong>Realidade Aumentada</strong><span>Retomada de FJD-037 (5º sem.) como opção de tecnologia para o produto final.</span></span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="modules">
-      <h2 class="mono">Módulos</h2>
-      <div class="modules-grid">
-
-        <div class="module-card c1">
-          <div class="module-head">
-            <div>
-              <div class="module-num">MÓDULO 01</div>
-              <h4>Fundamentos de Gamificação</h4>
-            </div>
-          </div>
-          <div class="applied-note"><b>Semana 1:</b> apresentação, ementa e avaliação — mas já com mão na massa: o jogo <b>"Decisão do Agricultor"</b> (LED + botão, sem sensor ainda) ensina a lógica problema → decisão → ação desde o primeiro dia.</div>
-          <ul class="weeks-list">
-            <li><a href="semana01.html"><span class="week-num">S1</span> Introdução à Gamificação</a></li>
-            <li><a href="semana02.html"><span class="week-num">S2</span> Psicologia e Motivação</a></li>
-            <li><a href="semana03.html"><span class="week-num">S3</span> Mecânicas de Jogo</a></li>
-            <li><a href="semana04.html"><span class="week-num">S4</span> Dinâmicas e Estéticas</a></li>
-            <li><a href="semana05.html"><span class="week-num">S5</span> Elementos de Gamificação</a></li>
-          </ul>
-        </div>
-
-        <div class="module-card c2">
-          <div class="module-head">
-            <div>
-              <div class="module-num">MÓDULO 02</div>
-              <h4>Gamificação Aplicada</h4>
-            </div>
-          </div>
-          <div class="applied-note"><b>Formato das aulas práticas:</b> primeiras duas aulas com veteranos; nas demais, 30 min de Arduino/sensores (a ferramenta nova) + o resto do tempo em produção — motores de jogo dispensam introdução, já dominados. Inclui quiz gamificado, simulações de decisão do agronegócio e conteúdo trazido pelos próprios alunos.</div>
-          <ul class="weeks-list">
-            <li><a href="semana06.html"><span class="week-num">S6</span> Gamificação Educacional</a></li>
-            <li><a href="semana07.html"><span class="week-num">S7</span> Gamificação Corporativa</a></li>
-            <li><a href="semana08.html"><span class="week-num">S8</span> Design de Sistemas Gamificados</a></li>
-            <li><a href="semana09.html"><span class="week-num">S9</span> Métricas e Análise</a></li>
-            <li><a href="semana10.html"><span class="week-num">S10</span> Casos de Sucesso</a></li>
-          </ul>
-        </div>
-
-        <div class="module-card c3">
-          <div class="module-head">
-            <div>
-              <div class="module-num">MÓDULO 03</div>
-              <h4>Tecnologias Emergentes</h4>
-            </div>
-          </div>
-          <div class="applied-note"><b>Conexão com o toolkit:</b> IA procedural e tecnologias emergentes discutidas lado a lado com o que os sensores Arduino podem captar no campo.</div>
-          <ul class="weeks-list">
-            <li><a href="semana11.html"><span class="week-num">S11</span> Cloud Gaming</a></li>
-            <li><a href="semana12.html"><span class="week-num">S12</span> Ray Tracing e Gráficos Next-Gen</a></li>
-            <li><a href="semana13.html"><span class="week-num">S13</span> IA Procedural</a></li>
-            <li><a href="semana14.html"><span class="week-num">S14</span> Blockchain e NFTs</a></li>
-            <li><a href="semana15.html"><span class="week-num">S15</span> Metaverso e Mundos Virtuais</a></li>
-          </ul>
-        </div>
-
-        <div class="module-card c4">
-          <div class="module-head">
-            <div>
-              <div class="module-num">MÓDULO 04</div>
-              <h4>Motion Design e Projeto Final</h4>
-            </div>
-          </div>
-          <div class="applied-note"><b>Projeto Agro 2026:</b> quiz-simulador em 3 fases — campo → cooperativa → 3ª fase em aberto (a definir a partir do PPC do curso de Agro) — desenvolvido primeiro para <b>PC</b> (mobile só se sobrar tempo). Conteúdo bruto vem do próprio curso de Agronegócio (cliente real); a turma lapidra em formato de quiz. Objetivo declarado: atrair futuros alunos em demonstrações de eventos e escolas. Uso de tecnologia emergente entra como critério extra de avaliação.</div>
-          <ul class="weeks-list">
-            <li><a href="semana16.html"><span class="week-num">S16</span> Princípios de Motion Design</a></li>
-            <li><a href="semana17.html"><span class="week-num">S17</span> Animação de UI/UX</a></li>
-            <li><a href="semana18.html"><span class="week-num">S18</span> Motion Graphics para Jogos</a></li>
-            <li><a href="semana19.html"><span class="week-num">S19</span> Desenvolvimento do Projeto</a></li>
-            <li><a href="semana20.html"><span class="week-num">S20</span> Apresentação Final</a></li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="panels" style="border-bottom:1px solid var(--line);">
-      <div class="panel">
-        <h3>Projeto Agro 2026 — cliente real, produto para feiras</h3>
-        <p>Motivação de origem: em feiras e eventos da FATEC, todos os cursos levam algo pra mostrar (sistemas, projetos de Segurança da Informação, jogos...) — só o curso de Agronegócio não tinha nada. O <b>Projeto Agro 2026</b> nasce pra resolver isso: um <b>quiz-simulador</b> encomendado pelo próprio coordenador do curso de Agro (cliente real, entrevista já realizada), organizado em fases no estilo "mapa de níveis" que seguem a divisão clássica do setor entre <b>"antes da porteira"</b> e <b>"depois da porteira"</b>.</p>
-        <ul class="toolkit-list" style="margin-top:14px;">
-          <li>
-            <span class="glyph">①</span>
-            <span class="txt"><strong>Fase 1 — Campo</strong><span>Gestão da fazenda: plantação e animais. Mesma lógica do jogo "Decisão do Agricultor" da semana 1, agora em formato quiz digital.</span></span>
-          </li>
-          <li>
-            <span class="glyph">②</span>
-            <span class="txt"><strong>Fase 2 — Cooperativa</strong><span>Gestão de uma cooperativa agrícola — também uma área real de atuação do profissional de Agronegócio.</span></span>
-          </li>
-          <li>
-            <span class="glyph">③</span>
-            <span class="txt"><strong>Fase 3 — em aberto</strong><span>Ideia inicial do cliente: empresa de exportação de frutas. Definição final depende de consultar o <span class="mono">PPC</span> (Plano Pedagógico) do curso de Agro — que matérias os alunos cursam (economia, comércio exterior etc.) indicam o tema.</span></span>
-          </li>
-        </ul>
-        <p style="margin-top:14px;"><b>Formato do quiz:</b> 5 perguntas por fase, múltipla escolha, com feedback explicativo tanto no acerto quanto no erro. Percorrer o jogo inteiro (as 3 fases) não pode passar de <b>15 minutos</b> — precisa ser rápido o bastante pra um estande de evento.</p>
-        <p><b>Plataforma:</b> PC primeiro (limitação de hardware — cogitaram tablet, mas a turma não tem). Versão mobile entra depois, só se sobrar tempo no semestre.</p>
-        <p><b>Conteúdo:</b> o conteúdo bruto das perguntas e situações vem do próprio curso de Agronegócio (cliente) — a turma de Jogos Digitais não gera o conteúdo técnico, só roteiriza e transforma em formato de jogo.</p>
-        <p><b>Direção de arte:</b> 2D cartunizado, estilo "Turma da Mônica", fofo e chamativo — evitar visual muito 3D/genérico pra não parecer propaganda de Jogos Digitais em vez de Agro. <i>(Vale confirmar com o professor se isso muda o encaixe do bônus de AR do módulo — ver nota abaixo.)</i></p>
-        <p><b>Entregas:</b> parciais a cada 4 semanas, para validação do cliente ao longo do semestre.</p>
-        <p style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem;"><b>Extensão pedagógica (ideia do professor, ainda não validada com o cliente):</b> mini-fazenda física com Arduino, <b>independente do jogo digital</b> — sem integração serial com o quiz. Kit já disponível na disciplina (inclui sensor de umidade do solo). Construída em 3 módulos independentes, em ordem de prioridade, cada um funcionando sozinho no estande mesmo que os outros não terminem:</p>
-        <ol style="margin:10px 0 0 20px;font-size:.9rem;color:var(--ink);opacity:.92;">
-          <li style="margin-bottom:6px;"><b>Porteira automática</b> — âncora conceitual do projeto ("antes/depois da porteira"); LED de fase + micro servo abrindo o braço via gatilho próprio.</li>
-          <li style="margin-bottom:6px;"><b>Irrigação automática</b> — reaproveita o sensor de umidade do solo já usado na semana 2; aciona bomba (ou LED indicador) quando o solo está seco.</li>
-          <li><b>Farolete de alerta</b> — só LED, sem motor; item mais simples, fica por último se o tempo apertar.</li>
-        </ol>
-        <p style="margin-top:10px;font-size:.9rem;">Por ser standalone e priorizado, pode ficar pronto cedo (Módulo 2 em diante) sem depender do cronograma do quiz — e vira peça de destaque à parte no estande, já que o físico costuma chamar mais atenção que a tela numa feira.</p>
-      </div>
-
-      <div class="panel">
-        <h3>Equipe do projeto — 14 alunos</h3>
-        <table class="eval">
-          <thead>
-            <tr><th>Equipe</th><th>Alunos</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Gerência de Projeto — cronograma, versionamento, ponto de contato com professor/cliente</td><td class="peso">1</td></tr>
-            <tr><td>Arte — liderada por Maria Eduarda: identidade visual 2D, personagem-guia, concept art, motion do UI</td><td class="peso">3</td></tr>
-            <tr><td>Roteiro / Game Design — narrativa, perguntas por fase, falas do personagem-guia</td><td class="peso">2</td></tr>
-            <tr><td>Programação — lógica do quiz em Unity, build PC</td><td class="peso">4</td></tr>
-            <tr><td>Som / Áudio — trilha por fase e SFX de acerto/erro/transição</td><td class="peso">1</td></tr>
-            <tr><td>Arduino / Mini-fazenda física — protótipo standalone (porteira, irrigação, farolete)</td><td class="peso">2</td></tr>
-            <tr><td>Documentação / Artigo — metodologia, resultados, redação ABNT</td><td class="peso">2</td></tr>
-          </tbody>
-        </table>
-        <p style="margin-top:14px;font-size:.9rem;color:var(--muted);"><b>Personagem-guia:</b> proposta em avaliação é uma versão criança/mascote do coordenador do curso de Agro — inclusive com possibilidade de impressão 3D como brinde físico.</p>
-        <p style="margin-top:10px;font-size:.9rem;color:var(--muted);">Documentação acompanha o processo desde o início (não só no fim), pra registrar decisões e a entrevista com o cliente — mesmo padrão dos artigos já publicados pelo grupo de pesquisa da Fatec Ourinhos citados abaixo.</p>
-      </div>
-    </section>
-
-
-    <section class="biblio">
-      <h2 class="mono">Projetos de referência (já existem, vale mostrar em aula)</h2>
-
-      <div class="panel" style="margin-bottom:18px;border-left:3px solid var(--rose);">
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;">🎓 produções de turmas anteriores — mesmo grupo de pesquisa</p>
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;">Trabalhos de alunos de Jogos Digitais e orientandos (Fatec Ourinhos)</h3>
-        <p style="margin-bottom:14px;">Antes de olhar exemplos de fora, vale ver o que já saiu da própria casa. Quatro produções recentes, ligadas ao mesmo grupo de pesquisa desta disciplina:</p>
-        <ul class="ref-list">
-          <li><b>Gamificação: uma análise de dados</b> — revisão sistemática sobre gamificação (protocolo Kitchenham &amp; Charters, base Scielo), feita por 17 alunos de Jogos Digitais com Isaque Katahira. Publicado como capítulo do livro <i>Ciência de Dados: conectando conceitos e práticas</i> (Edições Brasil, ISBN 978-65-5104-006-1). <a href="referencia-capitulo-gamificacao.pdf" style="color:var(--amber);" download>↓ baixar PDF</a></li>
-          <li><b>Realidade Aumentada: redefinindo a interação com peças de computador...</b> — Bianca Ayumi Pereira Kakitani e Isaque Katahira. Aplicação de AR com o mesmo combo de ferramentas do bônus desta disciplina — <b>Blender + Unity + Vuforia</b>. Apresentado no III FatecSeg 2023. <a href="referencia-ar-pecas-computador.pdf" style="color:var(--amber);" download>↓ baixar PDF</a></li>
-          <li><b>Phishing e Engenharia Social em Jogos Digitais: análise comparativa de plataformas por meio de um índice de exposição ao risco</b> — Nikolas Oliveira, Geovani Becker, Laura Sales, Isaque Katahira e Jéssica Delgado. Capítulo aceito para o e-book <i>Horizontes da educação</i> (Editora Amplla), publicação prevista 31/10/2026. Cria um <b>índice próprio</b> pra comparar plataformas — mesmo tipo de métrica que o Índice de Economia Limpa do EcoFarming. <a href="referencia-carta-aceite-phishing.pdf" style="color:var(--amber);" download>↓ carta de aceite</a></li>
-          <li><b>Sistema de Análise e Classificação de Anomalias em Redes</b> — software de Isaque Katahira com <b>registro formal no INPI</b> (processo BR512026003987-8, válido por 50 anos). Não é sobre agro nem jogos, mas mostra que dá pra formalizar propriedade intelectual de um projeto que nasce aqui — meta de longo prazo pra quem quiser ir além do semestre. <a href="referencia-certificado-inpi.pdf" style="color:var(--amber);" download>↓ certificado</a></li>
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;border-left:3px solid var(--amber);">
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">🏠 precedente da própria Fatec Ourinhos</p>
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;">Fizztopia Games Studio</h3>
-        <p>Estúdio de desenvolvimento de jogos criado por <b>alunos da própria Fatec Ourinhos</b> — Jackson Matheus, Hikari Ando e Mateus Daenekas. Um dos projetos do estúdio é um jogo mobile educativo voltado pra conscientização ambiental: em terceira pessoa, o jogador navega um barco por um rio coletando lixo, com HUD de pontuação e recorde. O projeto já foi apresentado em eventos de tecnologia e inovação da região, como a GeniusCon 2025 (Jacarezinho), e o estúdio mantém portfólio ativo online.</p>
-        <img src="fizztopia-game-screen.png" alt="Tela do jogo da Fizztopia Games Studio, mostrando gameplay de coleta de lixo em ambiente natural com HUD de pontuação" style="width:100%;border-radius:8px;margin-top:12px;border:1px solid var(--line);">
-        <p style="margin-top:8px;font-size:.78rem;color:var(--muted);">Gameplay em terceira pessoa: coleta de lixo com HUD de pontuação e recorde. Foto tirada no estande da GeniusCon 2025.</p>
-        <p style="margin-top:10px;">Esse é o precedente mais forte de todos pra convencer coordenação ou banca de que o formato funciona: não é caso de outro estado ou outro país, é aluno da mesma Fatec que já saiu do papel e foi apresentado fora.</p>
-        <p style="margin-top:10px;"><a href="https://www.fizztopia.games/sobre" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Portfólio oficial →</b></a> &nbsp;·&nbsp; <a href="https://fizztopia.itch.io/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>itch.io →</b></a></p>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px;">Jogos e softwares sobre agronegócio</h3>
-        <ul class="ref-list">
-          <li><a href="https://www.band.com.br/agro/noticias/estudantes-de-goias-criam-jogo-do-agro-202411200936" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Jogo do Agro</b></a> — criado por estudantes de Goiás dentro do projeto "Escola de Games", justamente pra tornar aulas de algoritmos mais engajadoras usando o tema do agro. Mesmo público-alvo do que vocês estão fazendo. <span class="axis-tag axis-prod">Produção agrícola</span></li>
-          <li><a href="https://www.embrapa.br/busca-de-noticias/-/noticia/60171867/soilsplay-aproxima-agronegocio-da-industria-dos-jogos-digitais" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>SoilsPlay: o agro entrou no jogo</b></a> — iniciativa da Embrapa Solos, Firjan SENAI e Sistema CNA/Senar pra aproximar startups de jogos digitais do agronegócio, com desafios sobre solo, carbono e produção. <span class="axis-tag axis-sust">Sustentabilidade produtiva</span></li>
-          <li><a href="https://agevolution.canalrural.com.br/videogame-e-gamificacao-ensinam-a-cuidar-da-producao-nas-fazendas/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>AgroGame</b></a> — treinamento gamificado com técnicas de RPG pra produtores rurais e técnicos, misturando app com IA e atividades de campo. <span class="axis-tag axis-cadeia">Cadeias produtivas</span></li>
-          <li><a href="https://apps.apple.com/br/app/simulador-de-fazenda-2024/id1273216352" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Farming Simulator</b></a> — franquia internacional de simulação agrícola (Giants Software), já citada como estudo de caso em pesquisas sobre ensino técnico agrícola. <span class="axis-tag axis-prod">Produção agrícola</span></li>
-          <li><a href="https://play.google.com/store/apps/details?id=com.stargamesapps.farmingsimbrasil&hl=en_US" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Farming Sim Brasil</b></a> — versão nacional do gênero, com máquinas e culturas brasileiras — bom contraponto pra discutir o que muda quando o jogo é pensado pro produtor daqui. <span class="axis-tag axis-prod">Produção agrícola</span></li>
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;">Arduino + sensores no agro (feiras de ciência)</h3>
-        <ul class="ref-list">
-          <li><a href="https://virtual.febrace.org.br/2022/AGR/245/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Sensor de temperatura de baixo custo para colheitadeiras</b></a> — alarme sonoro/luminoso pra evitar incêndio de máquina agrícola. <span class="axis-tag axis-precisao">Agricultura de precisão</span></li>
-          <li><a href="https://virtual.febrace.org.br/2023/AGR/1318/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Irrigação automatizada com Arduino + placas solares</b></a> — sensor de umidade do solo aciona bomba, tudo alimentado por energia solar. <span class="axis-tag axis-precisao">Agricultura de precisão</span></li>
-          <li><a href="https://virtual.febrace.org.br/2024/AGR/6065/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Irrigação automatizada numa horta escolar</b></a> — combina umidade do solo e temperatura ambiente pra decidir quando regar. <span class="axis-tag axis-precisao">Agricultura de precisão</span></li>
-          <li><a href="https://virtual.febrace.org.br/2024/AGR/6110/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>AgroSapiens</b></a> — robô agrícola com Arduino, Raspberry Pi e IA generativa pra plantio automatizado e economia de água. <span class="axis-tag axis-ia">IA aplicada ao agro</span></li>
-        </ul>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;border-left:3px solid var(--green);">
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px;">▶ jogável agora, de graça — com dados de eficácia publicados</p>
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px;">Artigo acadêmico de referência — SEGAE</h3>
-        <p style="margin-bottom:10px;"><b>JOUAN, J.; DE GRAEUWE, M.; CAROF, M. et al.</b> Learning Interdisciplinarity and Systems Approaches in Agroecology: Experience with the Serious Game SEGAE. <i>Sustainability</i>, v. 12, n. 11, 4351, 2020. DOI: <a href="https://doi.org/10.3390/su12114351" style="color:var(--amber);" target="_blank" rel="noopener">10.3390/su12114351</a></p>
-        <p>Um consórcio de universidades europeias (França, Bélgica, Itália, Polônia) criou o <b>SEGAE</b>, simulação online gratuita de uma fazenda mista de lavoura e pecuária leiteira. O jogador escolhe práticas — manejo do solo, adubação, sistema de alimentação do gado, uso da terra — e cada rodada ("ano") mostra o impacto em três medidores: Econômico, Social e Ambiental, combinados numa pontuação geral de sustentabilidade. Um limite de "mudanças restantes" por rodada força priorização, em vez de mexer em tudo ao mesmo tempo.</p>
-        <p style="margin-top:10px;">O que vale copiar pro projeto de vocês: o jogo foi testado de verdade com 52 universitários de 5 países — conhecimento sobre agroecologia subiu de 43% pra 51% depois de jogar, e 86% dos alunos disseram que gostaram. É a prova de que esse formato de simulação funciona como ferramenta de ensino, não só como jogo bonito. O jogo está disponível pra jogar agora em <a href="https://www.segae.org/game/" style="color:var(--amber);" target="_blank" rel="noopener">segae.org/game</a> — vale abrir em aula como referência visual direta de UI/mecânica.</p>
-        <p style="margin-top:14px;"><a href="referencia-segae.pdf" style="color:var(--amber);text-decoration:underline;" download><b>↓ baixar o artigo em PDF</b></a></p>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;border-left:3px solid var(--rose);">
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;">★ referência mais próxima do projeto de vocês</p>
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;">Artigo acadêmico de referência — EcoFarming</h3>
-        <p style="margin-bottom:10px;"><b>MELO, F. L. N. B.; SOARES, A. M. J.</b> Ecofarming: Simulação gamificada para ensino de empreendedorismo sustentável em biomas brasileiros. <i>Revista de Administração Contemporânea (RAC)</i>, v. 29, n. 1, e240218, 2025. DOI: <a href="https://doi.org/10.1590/1982-7849rac2025240218.por" style="color:var(--amber);" target="_blank" rel="noopener">10.1590/1982-7849rac2025240218.por</a></p>
-        <p>Pesquisadores brasileiros propõem o <b>EcoFarming</b>, uma plataforma web multijogador voltada exatamente pro ensino médio, simulando gestão agropecuária sustentável nos seis biomas do Brasil (Caatinga, Mata Atlântica, Cerrado, Mata de Araucárias, Amazônia, Pantanal). O jogador toma 7 decisões de setup (bioma, cultivo/criação, orgânico ou não, tamanho da área, tecnologia, fonte de energia) e depois gerencia a fazenda por estações do ano, sendo avaliado por um índice que combina receita e sustentabilidade — não só lucro.</p>
-        <p style="margin-top:10px;">O que vale copiar pro projeto de vocês: a métrica de pontuação (o "Índice de Economia Limpa") é um ótimo modelo pra evitar que o produto final vire só sobre lucro — pontuar sustentabilidade junto é o que falta, segundo a própria revisão de literatura do artigo, na maioria dos jogos de agro existentes. Vale também como inspiração direta pras situações de decisão do Módulo 2.</p>
-        <p style="margin-top:14px;"><a href="referencia-ecofarming.pdf" style="color:var(--amber);text-decoration:underline;" download><b>↓ baixar o artigo em PDF</b></a></p>
-      </div>
-
-      <div class="panel" style="margin-bottom:18px;border-left:3px solid var(--teal);">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;">Artigo acadêmico de referência — IoT</h3>
-        <p style="margin-bottom:10px;"><b>RIVET, F.; FERRE, G.; RAIMOND, R.; MOREAU, C.; GAURY, C.; KERHERVE, E.</b> An IoT-based Precision Agriculture Project for Education in Circuits and Systems. <i>J3eA</i>, EDP Sciences, 2022. DOI: <a href="https://doi.org/10.1051/j3ea/20222005" style="color:var(--amber);" target="_blank" rel="noopener">10.1051/j3ea/20222005</a></p>
-        <p>Alunos de engenharia elétrica (ENSEIRB-MATMECA, França) construíram um objeto conectado pra monitorar as condições de uma plantação: sensores de umidade e temperatura do solo, luminosidade, temperatura/umidade/pressão do ar, tudo lido por um Arduino Nano e transmitido por rádio (LoRa) pra um banco de dados visualizado em Grafana. O protótipo — camuflado no formato de um cogumelo — foi testado de verdade numa horta de rabanetes.</p>
-        <p style="margin-top:10px;">O que vale copiar pro projeto de vocês: o trabalho foi dividido em orçamento de energia (quanto cada sensor consome) e orçamento financeiro (custo de cada componente) definidos <i>antes</i> de montar — disciplina que qualquer protótipo de feira/demonstração se beneficia de ter.</p>
-        <p style="margin-top:14px;"><a href="referencia-iot-precision-agriculture.pdf" style="color:var(--amber);text-decoration:underline;" download><b>↓ baixar o artigo em PDF</b></a></p>
-      </div>
-
-      <div class="panel">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;">Como conectar Arduino a um motor de jogo</h3>
-        <ul class="ref-list">
-          <li><a href="https://medium.com/interface-lab/arduino-tutorial-series-connecting-to-unity-eedc48e77087" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Ardity</b></a> — plugin open-source pra comunicação serial entre Arduino e Unity, com tutorial passo a passo.</li>
-          <li><a href="https://www.alanzucconi.com/2015/10/07/how-to-integrate-arduino-with-unity/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>How to integrate Arduino with Unity</b></a> — tutorial clássico de Alan Zucconi sobre comunicação serial e leitura contínua de sensor dentro do Unity.</li>
-          <li><a href="https://www.revista-programar.info/artigos/conexao-de-arduino-ao-unity/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Conexão de Arduino ao Unity</b></a> — tutorial em português controlando um sprite no eixo X com um circuito simples.</li>
-          <li><a href="https://fazerlab.wordpress.com/2016/09/30/comunicacao-entre-arduino-e-unity3d/" style="color:var(--ink);text-decoration:underline;" target="_blank" rel="noopener"><b>Comunicação entre Arduino e Unity3D</b></a> — outro exemplo em português, usando um acelerômetro como controle de jogo.</li>
-        </ul>
-        <p class="biblio-note">Referência direta pra semana 3 (Mecânicas de Jogo), quando o sensor lido no Arduino vira input de uma mecânica já pronta no engine.</p>
-      </div>
-      <p class="biblio-note" style="margin-top:14px;">As tags coloridas ligam cada exemplo a um <a href="#interagro" style="color:var(--amber);">eixo temático oficial</a> do IV Simpósio InterAgro, logo abaixo.</p>
-    </section>
-
-    <section class="biblio" id="interagro">
-      <h2 class="mono">Referência real: IV Simpósio InterAgro</h2>
-      <div class="panel" style="border-left:3px solid var(--rose);">
-        <p><b>AgroConecta: Tecnologia e Sustentabilidade no Campo</b> — Fatec Capão Bonito, 21 a 23/09/2026. Inscrição gratuita como ouvinte até 23/09. Não é o destino formal do projeto final (submissão de trabalho científico fecha 24/08, cedo demais para o cronograma da turma), mas serve como <b>referência de conteúdo e visita de campo</b> para alinhar os temas do semestre com o que o setor está discutindo agora.</p>
-        <p style="margin-top:14px;"><b>Eixos temáticos do evento que conversam com o curso:</b></p>
-        <ul class="ref-list" style="margin-top:8px;">
-          <li><b>Agricultura de precisão</b> — sensores, drones, GPS — liga direto com os kits Arduino.</li>
-          <li><b>IA aplicada ao agronegócio</b> — visão computacional, digital twins, manutenção preditiva — insumo para o Módulo 3 (Tecnologias Emergentes).</li>
-          <li><b>Turismo rural</b> — bom tema alternativo para situações de decisão de negócio, fora do eixo produtividade.</li>
-        </ul>
-        <p style="margin-top:18px;"><b>Grade de avaliação oficial do evento (Quadro 1)</b> — referência de rigor técnico, não os pesos da nossa disciplina:</p>
-        <table class="eval" style="margin-top:10px;">
-          <thead>
-            <tr><th>Critério</th><th>Peso</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Qualidade Técnica e Científica</td><td class="peso">3.0</td></tr>
-            <tr><td>Estrutura e Organização</td><td class="peso">2.5</td></tr>
-            <tr><td>Resultados e Discussão</td><td class="peso">2.0</td></tr>
-            <tr><td>Redação e Normas ABNT</td><td class="peso">1.5</td></tr>
-            <tr><td>Originalidade / Inovação</td><td class="peso">1.0</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="biblio">
-      <h2 class="mono">Bibliografia — plano de curso oficial</h2>
-      <div class="biblio-grid">
-        <div class="panel">
-          <h3>Básica</h3>
-          <ul class="ref-list">
-            <li>MCGONIGAL, J. <em>A Realidade em Jogo.</em> Rio de Janeiro: Best Seller, 2012.</li>
-            <li>ALVES, Flora. <em>Gamification: como criar experiências de aprendizagem engajadoras.</em> São Paulo: DVS Editora, 2014.</li>
-            <li>VIANNA, Ysmar et al. <em>Gamification, Inc. — Como reinventar empresas a partir de jogos.</em> Rio de Janeiro: MJV Press, 2013.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Complementar</h3>
-          <ul class="ref-list">
-            <li>JUNG, C. G. <em>O Homem e Seus Símbolos.</em> Rio de Janeiro: Nova Fronteira, 2008.</li>
-            <li>JOHNSON, S. <em>Tudo Que é Ruim é Bom Para Você.</em> Rio de Janeiro: Zahar, 2012.</li>
-            <li>MENDES, C. L. <em>Jogos Eletrônicos: Diversão, Poder e Subjetivação.</em> Campinas: Papirus, 2006.</li>
-            <li>FERNANDES, A. M. R. et al. <em>Jogos Eletrônicos: Mapeando Novas Perspectivas.</em> Florianópolis: Visual Book, 2009.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="biblio-note">Ementário oficial do componente IJD-038 (Plano de Curso — Tecnologia em Jogos Digitais, FATEC Ourinhos). O tema agronegócio é aplicação prática sobre essa base teórica, não a substitui.</p>
-    </section>
-
-    <footer>
-      <span class="mono">IJD-038 — Curso Superior de Tecnologia em Jogos Digitais</span>
-      <span class="mono">FATEC Ourinhos</span>
-    </footer>
-  </div>
-
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">IJD038 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html" aria-current="page">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<h1>Tópicos Especiais em Jogos Digitais</h1>
+<p>Jogos Digitais, 6º semestre. 4 aulas por semana, 80 no semestre.</p>
+<p class="suave">Manhã: quinta, 08:20 às 10:00, e sábado, 10:20 às 12:00</p>
+<p class="aviso" id="proxima-aula" hidden></p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>O projeto do semestre</h2>
+<p>Criar uma experiência gamificada jogável que use ao menos uma tecnologia emergente ou recurso de motion design. <a href="projeto.html">Ver projeto e avaliação</a></p>
+<div class="grade">
+<div class="cartao"><div class="peso">20%</div><h3>E1: Protótipo gamificado</h3><p class="suave">Aula 20<br><span data-aula="20" data-turma="0">–</span></p></div>
+<div class="cartao"><div class="peso">30%</div><h3>E2: Tecnologia aplicada</h3><p class="suave">Aula 33<br><span data-aula="33" data-turma="0">–</span></p></div>
+<div class="cartao"><div class="peso">30%</div><h3>E3: Experiência jogável e pitch</h3><p class="suave">Aulas 36 e 37<br><span data-aula="36" data-turma="0">–</span> e <span data-aula="37" data-turma="0">–</span></p></div>
+<div class="cartao"><div class="peso">20%</div><h3>PP: Portfólio e participação</h3><p class="suave">Todo o semestre<br>Fechamento na aula 38<br><span data-aula="38" data-turma="0">–</span></p></div>
+</div>
+<p>Você pode refazer E1, E2 e E3 até a aula 38 (<span data-aula="38" data-turma="0">–</span>). Vale a nota maior.</p>
+<h2>Aulas</h2>
+<p class="suave">Reposições aos sábados, das 08:20 às 10:00, sujeitas a confirmação.</p>
+<noscript><p class="aviso">Ative o JavaScript para ver as datas.</p></noscript>
+<h3>Fundamentos da gamificação</h3>
+<div class="rolagem"><table>
+<thead><tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">Data</th></tr></thead>
+<tbody>
+<tr id="aula-1"><td class="num">1</td><td><a href="aula01.html">Apresentação da disciplina e mapa das tecnologias emergentes em jogos</a></td><td class="data"><span data-aula="1" data-turma="0">–</span></td></tr>
+<tr id="aula-2"><td class="num">2</td><td><a href="aula02.html">Introdução à gamificação</a></td><td class="data"><span data-aula="2" data-turma="0">–</span></td></tr>
+<tr id="aula-3"><td class="num">3</td><td><a href="aula03.html">Psicologia e motivação - Parte 1: autodeterminação e fluxo</a></td><td class="data"><span data-aula="3" data-turma="0">–</span></td></tr>
+<tr id="aula-4"><td class="num">4</td><td><a href="aula04.html">Psicologia e motivação - Parte 2: perfis de jogadores</a></td><td class="data"><span data-aula="4" data-turma="0">–</span></td></tr>
+<tr id="aula-5"><td class="num">5</td><td><a href="aula05.html">Mecânicas de jogo - Parte 1</a></td><td class="data"><span data-aula="5" data-turma="0">–</span></td></tr>
+<tr id="aula-6"><td class="num">6</td><td><a href="aula06.html">Mecânicas de jogo - Parte 2</a></td><td class="data"><span data-aula="6" data-turma="0">–</span></td></tr>
+<tr id="aula-7"><td class="num">7</td><td><a href="aula07.html">Dinâmicas e estéticas - Parte 1: modelo MDA</a></td><td class="data"><span data-aula="7" data-turma="0">–</span></td></tr>
+<tr id="aula-8"><td class="num">8</td><td><a href="aula08.html">Dinâmicas e estéticas - Parte 2</a></td><td class="data"><span data-aula="8" data-turma="0">–</span></td></tr>
+<tr id="aula-9"><td class="num">9</td><td><a href="aula09.html">Elementos de gamificação - Parte 1</a></td><td class="data"><span data-aula="9" data-turma="0">–</span></td></tr>
+<tr id="aula-10"><td class="num">10</td><td><a href="aula10.html">Elementos de gamificação - Parte 2: ética, padrões manipulativos e ECA Digital</a></td><td class="data"><span data-aula="10" data-turma="0">–</span></td></tr>
+</tbody></table></div>
+<h3>Gamificação aplicada</h3>
+<div class="rolagem"><table>
+<thead><tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">Data</th></tr></thead>
+<tbody>
+<tr id="aula-11"><td class="num">11</td><td><a href="aula11.html">Gamificação educacional - Parte 1</a></td><td class="data"><span data-aula="11" data-turma="0">–</span></td></tr>
+<tr id="aula-12"><td class="num">12</td><td><a href="aula12.html">Gamificação educacional - Parte 2</a></td><td class="data"><span data-aula="12" data-turma="0">–</span></td></tr>
+<tr id="aula-13"><td class="num">13</td><td><a href="aula13.html">Gamificação corporativa - Parte 1</a></td><td class="data"><span data-aula="13" data-turma="0">–</span></td></tr>
+<tr id="aula-14"><td class="num">14</td><td><a href="aula14.html">Gamificação corporativa - Parte 2</a></td><td class="data"><span data-aula="14" data-turma="0">–</span></td></tr>
+<tr id="aula-15"><td class="num">15</td><td><a href="aula15.html">Design de sistemas gamificados - Parte 1</a></td><td class="data"><span data-aula="15" data-turma="0">–</span></td></tr>
+<tr id="aula-16"><td class="num">16</td><td><a href="aula16.html">Design de sistemas gamificados - Parte 2</a></td><td class="data"><span data-aula="16" data-turma="0">–</span></td></tr>
+<tr id="aula-17"><td class="num">17</td><td><a href="aula17.html">Métricas e análise - Parte 1: retenção, engajamento e progressão</a></td><td class="data"><span data-aula="17" data-turma="0">–</span></td></tr>
+<tr id="aula-18"><td class="num">18</td><td><a href="aula18.html">Métricas e análise - Parte 2: teste A/B</a></td><td class="data"><span data-aula="18" data-turma="0">–</span></td></tr>
+<tr id="aula-19"><td class="num">19</td><td><a href="aula19.html">Cases de sucesso e fracasso - Parte 1</a></td><td class="data"><span data-aula="19" data-turma="0">–</span></td></tr>
+<tr id="aula-20" class="entrega"><td class="num">20</td><td><a href="aula20.html">Cases - Parte 2; projeto, entrega 1 (E1): protótipo gamificado</a> <span class="etiqueta">E1</span></td><td class="data"><span data-aula="20" data-turma="0">–</span></td></tr>
+<tr id="aula-21"><td class="num">21</td><td><a href="aula21.html">Revisão, recuperação contínua e plano da próxima etapa do projeto</a></td><td class="data"><span data-aula="21" data-turma="0">–</span></td></tr>
+</tbody></table></div>
+<h3>Motion design e tecnologias</h3>
+<div class="rolagem"><table>
+<thead><tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">Data</th></tr></thead>
+<tbody>
+<tr id="aula-22"><td class="num">22</td><td><a href="aula22.html">Motion design: princípios de animação, tempo e ritmo</a></td><td class="data"><span data-aula="22" data-turma="0">–</span></td></tr>
+<tr id="aula-23"><td class="num">23</td><td><a href="aula23.html">Tendências em exposição: observação da gamescom latam e do BIG Festival</a></td><td class="data"><span data-aula="23" data-turma="0">–</span></td></tr>
+<tr id="aula-24"><td class="num">24</td><td><a href="aula24.html">Animação de UI/UX para jogos: menus, transições e HUD interativo</a></td><td class="data"><span data-aula="24" data-turma="0">–</span></td></tr>
+<tr id="aula-25"><td class="num">25</td><td><a href="aula25.html">Motion graphics e VFX em tempo real</a></td><td class="data"><span data-aula="25" data-turma="0">–</span></td></tr>
+<tr id="aula-26"><td class="num">26</td><td><a href="aula26.html">Cloud gaming e jogo multiplataforma - Parte 1</a></td><td class="data"><span data-aula="26" data-turma="0">–</span></td></tr>
+<tr id="aula-27"><td class="num">27</td><td><a href="aula27.html">Cloud gaming e jogo multiplataforma - Parte 2: consoles portáteis</a></td><td class="data"><span data-aula="27" data-turma="0">–</span></td></tr>
+<tr id="aula-28"><td class="num">28</td><td><a href="aula28.html">Gráficos em tempo real - Parte 1: ray tracing e upscaling por IA</a></td><td class="data"><span data-aula="28" data-turma="0">–</span></td></tr>
+<tr id="aula-29"><td class="num">29</td><td><a href="aula29.html">Gráficos em tempo real - Parte 2: Lumen, Nanite e MegaLights</a></td><td class="data"><span data-aula="29" data-turma="0">–</span></td></tr>
+<tr id="aula-30"><td class="num">30</td><td><a href="aula30.html">IA na produção de jogos - Parte 1: geração procedural e assistentes na engine</a></td><td class="data"><span data-aula="30" data-turma="0">–</span></td></tr>
+<tr id="aula-31"><td class="num">31</td><td><a href="aula31.html">IA na produção de jogos - Parte 2: personagens, direitos autorais e trabalho</a></td><td class="data"><span data-aula="31" data-turma="0">–</span></td></tr>
+<tr id="aula-32"><td class="num">32</td><td><a href="aula32.html">Economia de criadores: UEFN, Roblox e balanço crítico de blockchain e NFTs</a></td><td class="data"><span data-aula="32" data-turma="0">–</span></td></tr>
+<tr id="aula-33" class="entrega"><td class="num">33</td><td><a href="aula33.html">Futuro das engines; projeto, entrega 2 (E2): tecnologia aplicada</a> <span class="etiqueta">E2</span></td><td class="data"><span data-aula="33" data-turma="0">–</span></td></tr>
+</tbody></table></div>
+<h3>Projeto e apresentação</h3>
+<div class="rolagem"><table>
+<thead><tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">Data</th></tr></thead>
+<tbody>
+<tr id="aula-34"><td class="num">34</td><td><a href="aula34.html">Desenvolvimento do projeto - Sprint 1</a></td><td class="data"><span data-aula="34" data-turma="0">–</span></td></tr>
+<tr id="aula-35"><td class="num">35</td><td><a href="aula35.html">Desenvolvimento do projeto - Sprint 2</a></td><td class="data"><span data-aula="35" data-turma="0">–</span></td></tr>
+<tr id="aula-36" class="entrega"><td class="num">36</td><td><a href="aula36.html">Projeto, entrega 3 (E3): experiência jogável - Parte 1</a> <span class="etiqueta">E3</span></td><td class="data"><span data-aula="36" data-turma="0">–</span></td></tr>
+<tr id="aula-37" class="entrega"><td class="num">37</td><td><a href="aula37.html">Projeto, entrega 3 (E3): experiência jogável - Parte 2</a> <span class="etiqueta">E3</span></td><td class="data"><span data-aula="37" data-turma="0">–</span></td></tr>
+</tbody></table></div>
+<h3>Recuperação e encerramento</h3>
+<div class="rolagem"><table>
+<thead><tr><th scope="col">Aula</th><th scope="col">Tema</th><th scope="col">Data</th></tr></thead>
+<tbody>
+<tr id="aula-38"><td class="num">38</td><td><a href="aula38.html">Recuperação e fechamento das médias</a></td><td class="data"><span data-aula="38" data-turma="0">–</span></td></tr>
+<tr id="aula-39"><td class="num">39</td><td><a href="aula39.html">Devolutiva dos projetos e publicação do portfólio</a></td><td class="data"><span data-aula="39" data-turma="0">–</span></td></tr>
+<tr id="aula-40"><td class="num">40</td><td><a href="aula40.html">Encerramento da disciplina</a></td><td class="data"><span data-aula="40" data-turma="0">–</span></td></tr>
+</tbody></table></div>
+<h2>Outros materiais</h2>
+<ul>
+<li><a href="plano-2027-1.html">Plano de ensino de 2027/1</a></li>
+<li><a href="index_2026-2.html">Material de 2026/2</a>, com as páginas organizadas por semana</li>
+</ul>
+</main>
+<footer class="largura rodape">
+<p>Tópicos Especiais em Jogos Digitais. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
 </body>
 </html>
