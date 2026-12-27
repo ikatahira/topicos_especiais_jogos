@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 18 de 40</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 18 · 2027/1</p>
 <h1>Métricas e análise - Parte 2: teste A/B</h1>
-<p class="datas"><span data-aula="18" data-turma="0">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Planejar e interpretar um teste A/B com cuidado estatístico e ético.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Experimento com dados simulados em planilha ou Python: calcular as taxas, comparar os grupos e decidir se a mudança deve ser adotada.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Relatório curto com hipótese, resultado, limitações e decisão justificada.</p>
+</div>
+</section>
+<p class="datas"><span data-aula="18" data-turma="0">–</span></p>
+<p class="suave"><a href="projeto.html#missao-1">Missão 1: Primeiro jogável</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -30,9 +42,7 @@
 <li>Erros comuns: parar cedo, testar muitas variáveis e ignorar a novidade</li>
 <li>Quando não usar o teste</li>
 </ul>
-<h2>Atividade</h2>
-<p>Experimento com dados simulados em planilha ou Python: calcular as taxas, comparar os grupos e decidir se a mudança deve ser adotada.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Escreva a hipótese e escolha uma única variável para testar.</li>
 <li>Defina a métrica principal e uma métrica de proteção.</li>
@@ -50,8 +60,6 @@ p = (conv_a + conv_b) / (n_a + n_b)
 z = (p_b - p_a) / sqrt(p * (1 - p) * (1 / n_a + 1 / n_b))
 valor_p = erfc(abs(z) / sqrt(2))   # teste bilateral
 print(f"A: {p_a:.1%}  B: {p_b:.1%}  diferença: {p_b - p_a:.1%}  valor-p: {valor_p:.3f}")</code></pre>
-<h2>O que registrar</h2>
-<p>Relatório curto com hipótese, resultado, limitações e decisão justificada.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="ijd038_semana09.html">Métricas e análise, versão interativa</a></li>
