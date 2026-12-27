@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 18: Métricas e análise - Parte 2: teste A/B | IJD038 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">IJD038 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<section class="slide">
+<div>
+<p class="olho">AULA 18 · 2027/1</p>
+<h1>Métricas e análise - Parte 2: teste A/B</h1>
+<h2>Objetivo</h2>
+<p class="objetivo">Planejar e interpretar um teste A/B com cuidado estatístico e ético.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Experimento com dados simulados em planilha ou Python: calcular as taxas, comparar os grupos e decidir se a mudança deve ser adotada.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Relatório curto com hipótese, resultado, limitações e decisão justificada.</p>
+</div>
+</section>
+<p class="datas"><span data-aula="18" data-turma="0">–</span></p>
+<p class="suave"><a href="projeto.html#missao-1">Missão 1: Primeiro jogável</a></p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Hipótese, variável, grupo de controle e variante</li>
+<li>Divisão aleatória</li>
+<li>Métrica principal e métricas de proteção</li>
+<li>Tamanho da amostra e duração</li>
+<li>Diferença absoluta e relativa</li>
+<li>Valor-p, intervalo de confiança e relevância prática</li>
+<li>Erros comuns: parar cedo, testar muitas variáveis e ignorar a novidade</li>
+<li>Quando não usar o teste</li>
+</ul>
+<h2>Passo a passo da atividade</h2>
+<ol>
+<li>Escreva a hipótese e escolha uma única variável para testar.</li>
+<li>Defina a métrica principal e uma métrica de proteção.</li>
+<li>Calcule as taxas dos dois grupos com os dados simulados.</li>
+<li>Analise a diferença, o valor-p e a relevância prática.</li>
+<li>Decida se a mudança deve ser adotada e escreva as limitações.</li>
+</ol>
+<h3>Comparação de duas taxas em Python</h3>
+<pre><code>from math import sqrt, erfc
+
+n_a, conv_a = 1000, 120   # controle
+n_b, conv_b = 1000, 150   # variante
+p_a, p_b = conv_a / n_a, conv_b / n_b
+p = (conv_a + conv_b) / (n_a + n_b)
+z = (p_b - p_a) / sqrt(p * (1 - p) * (1 / n_a + 1 / n_b))
+valor_p = erfc(abs(z) / sqrt(2))   # teste bilateral
+print(f"A: {p_a:.1%}  B: {p_b:.1%}  diferença: {p_b - p_a:.1%}  valor-p: {valor_p:.3f}")</code></pre>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="ijd038_semana09.html">Métricas e análise, versão interativa</a></li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula17.html">← Aula 17</a><a href="aula19.html">Aula 19 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Tópicos Especiais em Jogos Digitais. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

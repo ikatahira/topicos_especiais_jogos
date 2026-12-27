@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 29: Gráficos em tempo real - Parte 2: Lumen, Nanite e MegaLights | IJD038 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">IJD038 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<section class="slide">
+<div>
+<p class="olho">AULA 29 · 2027/1</p>
+<h1>Gráficos em tempo real - Parte 2: Lumen, Nanite e MegaLights</h1>
+<h2>Objetivo</h2>
+<p class="objetivo">Reconhecer os recursos gráficos da Unreal Engine e decidir quando utilizá-los.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Demonstração técnica na Unreal Engine 5.8: ativar e desativar recursos na mesma cena, comparar o resultado e localizar o gargalo.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Relatório com capturas, tempo de quadro e a configuração recomendada para a cena.</p>
+</div>
+</section>
+<p class="datas"><span data-aula="29" data-turma="0">–</span></p>
+<p class="suave"><a href="projeto.html#missao-2">Missão 2: Salto tecnológico</a></p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Lumen: iluminação global e reflexos dinâmicos</li>
+<li>Nanite: geometria virtualizada e detalhe automático</li>
+<li>MegaLights: muitas luzes dinâmicas com sombras</li>
+<li>Diferença para luz pré-calculada (baked) e níveis de detalhe manuais</li>
+<li>Custo de memória e GPU</li>
+<li>Escalabilidade por plataforma</li>
+<li>Ferramentas de análise, como stat unit, stat gpu e Unreal Insights</li>
+</ul>
+<h2>Passo a passo da atividade</h2>
+<ol>
+<li>Abra a cena de demonstração na Unreal Engine 5.8 e meça o ponto de partida.</li>
+<li>Ative e desative Lumen, Nanite e MegaLights, um por vez.</li>
+<li>Use os comandos abaixo para descobrir se o gargalo está na CPU ou na GPU.</li>
+<li>Capture a mesma vista em cada configuração.</li>
+<li>Escreva o relatório com a configuração recomendada.</li>
+</ol>
+<h3>Comandos do console da Unreal</h3>
+<pre><code>stat fps
+stat unit
+stat gpu</code></pre>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana12.html">Ray tracing e gráficos</a></li>
+<li><a href="https://www.unrealengine.com/news/state-of-unreal-2026-top-news-from-the-show" target="_blank" rel="noopener">State of Unreal 2026</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula28.html">← Aula 28</a><a href="aula30.html">Aula 30 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Tópicos Especiais em Jogos Digitais. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>
