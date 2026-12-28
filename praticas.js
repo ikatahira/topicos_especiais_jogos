@@ -53,6 +53,13 @@ const PRATICAS = {
     ]
   },
   2: {
+    video: {
+      youtube: "jEvH-agr7pA",
+      titulo: "O que é gamificação",
+      duracao: "2 min 59 s",
+      credito: "Ludos Pro",
+      observe: "quais elementos de jogo aparecem na tela e que comportamento cada um incentiva?"
+    },
     atividades: [
       {
         id: "conceitos",
@@ -172,6 +179,13 @@ const PRATICAS = {
     ]
   },
   4: {
+    video: {
+      youtube: "ZjKE4sfCySk",
+      titulo: "Os perfis de jogadores de Bartle",
+      duracao: "2 min 57 s",
+      credito: "Prof. Victor Moreira",
+      observe: "em que quadrante do gráfico você se encaixa?"
+    },
     atividades: [
       {
         id: "bartle",
@@ -583,6 +597,13 @@ const PRATICAS = {
     ]
   },
   11: {
+    video: {
+      youtube: "XzLUcTLMqks",
+      titulo: "A gamificação na educação",
+      duracao: "2 min 23 s",
+      credito: "Alexsandro Sunaga",
+      observe: "que características da gamificação já aparecem nas suas aulas?"
+    },
     atividades: [
       {
         id: "alinhar",
@@ -690,6 +711,13 @@ const PRATICAS = {
     ]
   },
   13: {
+    video: {
+      youtube: "ClIJEUat_CY",
+      titulo: "A gamificação nas empresas",
+      duracao: "1 min 21 s",
+      credito: "Firjan SENAI, vídeo antigo",
+      observe: "os números citados são uma previsão ou um resultado medido?"
+    },
     atividades: [
       {
         id: "indicador",
@@ -1010,6 +1038,13 @@ const PRATICAS = {
     ]
   },
   18: {
+    video: {
+      youtube: "b1FePpQMG8Q",
+      titulo: "O que é teste A/B",
+      duracao: "2 min 56 s",
+      credito: "Stone",
+      observe: "por que mudar só um elemento de cada vez?"
+    },
     atividades: [
       {
         id: "taxas",
@@ -1133,6 +1168,13 @@ const PRATICAS = {
     ]
   },
   22: {
+    video: {
+      youtube: "pDVfNf5GvPg",
+      titulo: "Os 12 princípios da animação",
+      duracao: "2 min 20 s",
+      credito: "Brown Bag Films, textos em inglês",
+      observe: "em que momento você vê a antecipação e o esticar e achatar?"
+    },
     atividades: [
       {
         id: "principios",
@@ -1317,6 +1359,13 @@ const PRATICAS = {
     ]
   },
   26: {
+    video: {
+      youtube: "eMGF30mMzK4",
+      titulo: "O que é ping, ou latência",
+      duracao: "1 min 52 s",
+      credito: "Certto",
+      observe: "por que a latência pesa mais no jogo na nuvem do que em um filme?"
+    },
     atividades: [
       {
         id: "caminho",
@@ -1430,6 +1479,13 @@ const PRATICAS = {
     ]
   },
   28: {
+    video: {
+      youtube: "k48rfJt55-k",
+      titulo: "O que é ray tracing e como funciona",
+      duracao: "2 min 41 s",
+      credito: "NVIDIA GeForce Brasil",
+      observe: "o que é explicação técnica e o que é propaganda do fabricante?"
+    },
     atividades: [
       {
         id: "tecnicas",
