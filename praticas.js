@@ -44,7 +44,7 @@ const PRATICAS = {
           },
           {
             texto: "O que significa dizer que uma tecnologia é madura?",
-            opcoes: ["Vai acabar logo", "É cara demais", "Tem uso estável, documentação e profissionais"],
+            opcoes: ["Vai acabar logo", "Foi lançada há pouco tempo e cresce muito rápido", "Tem uso estável, documentação e profissionais"],
             certa: "Tem uso estável, documentação e profissionais",
             porque: "Uma tecnologia madura traz menos surpresas para o cronograma."
           }
@@ -103,7 +103,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Uma escola colocou pontos em tudo e nada mudou. Qual é a causa provável?",
-            opcoes: ["Faltaram mais pontos", "Os pontos não estavam ligados a um objetivo", "Os alunos não gostam de jogos"],
+            opcoes: ["Os pontos valiam pouco e deveriam ser dobrados", "Os pontos não estavam ligados a um objetivo", "Os alunos não gostam de jogos"],
             certa: "Os pontos não estavam ligados a um objetivo",
             porque: "Comece pelo comportamento desejado e só depois escolha o elemento."
           },
@@ -112,7 +112,7 @@ const PRATICAS = {
             opcoes: [
               "Quando o problema é outro, como um sistema que trava",
               "Quando o público é adulto",
-              "Quando não há ranking"
+              "Quando a atividade não permite criar um ranking entre as pessoas"
             ],
             certa: "Quando o problema é outro, como um sistema que trava",
             porque: "Medalha não conserta um processo ruim."
@@ -160,14 +160,14 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Crianças que já gostavam de desenhar passam a ganhar prêmio por desenho. O que pode acontecer quando o prêmio acaba?",
-            opcoes: ["Elas desenharem menos do que antes", "Elas desenharem para sempre", "Nada pode mudar"],
+            opcoes: ["Elas desenharem menos do que antes", "Elas desenharem para sempre", "Elas desenharem com mais cuidado do que antes"],
             certa: "Elas desenharem menos do que antes",
             porque: "A recompensa esperada pode enfraquecer a motivação intrínseca."
           },
           {
             texto: "O jogador morre dez vezes no mesmo ponto e desiste. Qual mudança ajuda mais?",
             opcoes: [
-              "Dar uma medalha pela derrota",
+              "Dar uma medalha a cada derrota, para ele se sentir recompensado",
               "Mostrar o que ele errou e reduzir um pouco o salto de dificuldade",
               "Tirar todos os desafios"
             ],
@@ -271,19 +271,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Por que começar com protótipo em papel?",
-            opcoes: ["Para testar regras com rapidez e pouco custo", "Para definir a arte final", "Para não precisar testar"],
+            opcoes: ["Para testar regras com rapidez e pouco custo", "Para definir a arte final", "Para dispensar o teste com jogadores no digital"],
             certa: "Para testar regras com rapidez e pouco custo",
             porque: "Mudar uma regra no papel leva um minuto."
           },
           {
             texto: "No teste, o jogador entendeu errado uma regra. O que você faz?",
-            opcoes: ["Explica na hora", "Observa, anota e só depois ajusta", "Troca o jogador"],
+            opcoes: ["Explica na hora, para não perder o teste", "Observa, anota e só depois ajusta", "Troca o jogador"],
             certa: "Observa, anota e só depois ajusta",
             porque: "Você não estará ao lado de quem comprar o jogo."
           },
           {
             texto: "Qual escolha tem consequência?",
-            opcoes: ["Trocar a cor do menu", "Gastar a poção agora ou guardar para o chefe", "Apertar o único botão da tela"],
+            opcoes: ["Trocar a cor do menu", "Gastar a poção agora ou guardar para o chefe", "Escolher entre duas portas que levam à mesma sala"],
             certa: "Gastar a poção agora ou guardar para o chefe",
             porque: "Uma boa escolha faz o jogador ganhar algo e abrir mão de outra coisa."
           }
@@ -332,7 +332,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Uma equipe ganhou a primeira rodada e ficou impossível de alcançar. Como se chama isso?",
-            opcoes: ["Ciclo médio", "Sorte inicial", "Efeito dominó (snowball)"],
+            opcoes: ["Ciclo médio", "Ciclo curto de recompensa", "Efeito dominó (snowball)"],
             certa: "Efeito dominó (snowball)",
             porque: "Uma saída é reduzir o prêmio de cada rodada ou ajudar quem está atrás."
           },
@@ -347,6 +347,13 @@ const PRATICAS = {
     ]
   },
   7: {
+    video: {
+      arquivo: "media/mda.mp4",
+      capa: "media/mda.jpg",
+      titulo: "Modelo MDA: como uma regra vira emoção",
+      duracao: "56 segundos, sem som",
+      observe: "o que muda no comportamento dos jogadores quando a regra muda?"
+    },
     atividades: [
       {
         id: "mda",
@@ -449,13 +456,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Jogadores usam uma granada para subir em telhados, algo que ninguém previu. O que é isso?",
-            opcoes: ["Erro de tradução", "Mecânica planejada", "Comportamento emergente"],
+            opcoes: ["Erro de tradução", "Mecânica planejada pelo designer", "Comportamento emergente"],
             certa: "Comportamento emergente",
             porque: "Ele surge da combinação de regras. A equipe pode corrigir ou abraçar a ideia."
           },
           {
             texto: "Qual pergunta fazer depois do teste?",
-            opcoes: ["Você sentiu medo, certo?", "O jogo é bom, não é?", "Como você se sentiu na última rodada?"],
+            opcoes: ["Você sentiu medo no corredor escuro, certo?", "O jogo é bom, não é?", "Como você se sentiu na última rodada?"],
             certa: "Como você se sentiu na última rodada?",
             porque: "Não revele a emoção que você pretendia provocar."
           }
@@ -505,7 +512,7 @@ const PRATICAS = {
           {
             texto: "O ranking geral desanimou metade da turma. Qual alternativa ajuda?",
             opcoes: [
-              "Mostrar só os últimos colocados",
+              "Mostrar o ranking todos os dias, para dar mais chances de subir",
               "Cada pessoa compara o resultado com o da própria semana anterior",
               "Dobrar os pontos do primeiro"
             ],
@@ -517,7 +524,7 @@ const PRATICAS = {
             opcoes: [
               "Uma primeira vitória rápida que ensine a usar",
               "Todas as regras em um texto longo",
-              "Um pedido de pagamento"
+              "Um cadastro completo antes de mostrar o aplicativo"
             ],
             certa: "Uma primeira vitória rápida que ensine a usar",
             porque: "A pessoa aprende fazendo."
@@ -576,7 +583,7 @@ const PRATICAS = {
             texto: "O aplicativo manda dez avisos por dia para o usuário voltar. Qual correção respeita mais a autonomia?",
             opcoes: [
               "Deixar a pessoa escolher quantos avisos quer",
-              "Mandar os dez de uma vez",
+              "Mandar os dez avisos juntos, no começo do dia",
               "Trocar o texto por um mais triste"
             ],
             certa: "Deixar a pessoa escolher quantos avisos quer",
@@ -639,19 +646,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Um quiz dá mais pontos a quem responde primeiro. Quem pode sair prejudicado?",
-            opcoes: ["Quem sabe a resposta", "Quem senta na frente", "Quem precisa de mais tempo para ler"],
+            opcoes: ["Quem sabe a resposta", "Quem terminou de estudar o conteúdo antes", "Quem precisa de mais tempo para ler"],
             certa: "Quem precisa de mais tempo para ler",
             porque: "Desligue a pontuação por tempo quando a velocidade não for o objetivo."
           },
           {
             texto: "O aluno errou. Qual feedback ensina mais?",
-            opcoes: ["Mostrar um X vermelho", "Tirar pontos", "Explicar por que a opção não serve e deixar tentar de novo"],
+            opcoes: ["Mostrar a letra da resposta certa e passar logo para a próxima", "Tirar pontos", "Explicar por que a opção não serve e deixar tentar de novo"],
             certa: "Explicar por que a opção não serve e deixar tentar de novo",
             porque: "O erro faz parte do processo."
           },
           {
             texto: "O que é prática espaçada?",
-            opcoes: ["Rever o conteúdo em dias diferentes", "Estudar tudo na véspera", "Sentar longe dos colegas"],
+            opcoes: ["Rever o conteúdo em dias diferentes", "Estudar tudo na véspera", "Dividir o conteúdo entre vários colegas"],
             certa: "Rever o conteúdo em dias diferentes",
             porque: "Lembrar depois de um intervalo fortalece a memória."
           }
@@ -696,13 +703,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Todos participaram, mas ninguém aprendeu a somar frações. O que melhorou?",
-            opcoes: ["Só a participação", "A aprendizagem", "Os dois"],
+            opcoes: ["Só a participação", "A aprendizagem", "A aprendizagem e a participação"],
             certa: "Só a participação",
             porque: "Acompanhe os dois indicadores separadamente."
           },
           {
             texto: "A internet caiu no meio da atividade. O que resolve?",
-            opcoes: ["Cancelar a aula", "Usar o celular de um aluno", "A versão em papel preparada antes"],
+            opcoes: ["Cancelar a aula", "Esperar a conexão voltar e apressar o final", "A versão em papel preparada antes"],
             certa: "A versão em papel preparada antes",
             porque: "A alternativa sem internet também ajuda quem não tem aparelho."
           }
@@ -764,7 +771,7 @@ const PRATICAS = {
           },
           {
             texto: "O relatório de sucesso foi escrito pela empresa que vende o sistema. Como usar?",
-            opcoes: ["Como prova definitiva", "Com cautela, procurando outra fonte", "Descartar sem ler"],
+            opcoes: ["Como prova, porque a empresa conhece o sistema", "Com cautela, procurando outra fonte", "Descartar sem ler"],
             certa: "Com cautela, procurando outra fonte",
             porque: "Quem vende tem interesse em mostrar só o que deu certo."
           }
@@ -813,19 +820,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Qual objetivo pode ser medido?",
-            opcoes: ["Engajar as pessoas", "Melhorar o clima", "Aumentar a conclusão do curso de 20% para 40% em dois meses"],
+            opcoes: ["Deixar os funcionários muito mais engajados até o fim do ano", "Melhorar o clima", "Aumentar a conclusão do curso de 20% para 40% em dois meses"],
             certa: "Aumentar a conclusão do curso de 20% para 40% em dois meses",
             porque: "Ele tem indicador, valor e prazo."
           },
           {
             texto: "Quando interromper o piloto?",
-            opcoes: ["Quando alguém enjoar", "Nunca", "Quando o critério combinado no início for atingido"],
+            opcoes: ["Quando alguém enjoar", "Só no fim do prazo, mesmo que alguém seja prejudicado", "Quando o critério combinado no início for atingido"],
             certa: "Quando o critério combinado no início for atingido",
             porque: "O critério definido antes evita insistir por orgulho."
           },
           {
             texto: "Você quer mostrar o projeto no portfólio. O que fazer com o nome do cliente?",
-            opcoes: ["Publicar tudo", "Pedir autorização ou retirar os dados", "Trocar só o logotipo"],
+            opcoes: ["Publicar tudo", "Pedir autorização ou retirar os dados", "Trocar o logotipo e manter os resultados e os nomes"],
             certa: "Pedir autorização ou retirar os dados",
             porque: "Dados confidenciais incluem números internos."
           }
@@ -890,7 +897,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Duas equipes deram notas diferentes ao mesmo produto. O que isso mostra?",
-            opcoes: ["Que uma equipe errou", "Que as notas dependem da interpretação", "Que o produto mudou"],
+            opcoes: ["Que uma das equipes não entendeu o produto", "Que as notas dependem da interpretação", "Que o produto mudou"],
             certa: "Que as notas dependem da interpretação",
             porque: "O modelo ajuda a conversar, mas não é uma medida exata."
           },
@@ -959,7 +966,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "O botão de confirmar tem o tamanho de um grão de arroz. O que mudar?",
-            opcoes: ["Mudar a cor", "Colocar um som", "Aumentar a área de toque"],
+            opcoes: ["Usar uma cor mais forte", "Colocar um som", "Aumentar a área de toque"],
             certa: "Aumentar a área de toque",
             porque: "Alvos pequenos geram erro, principalmente no celular e em movimento."
           },
@@ -1017,19 +1024,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "O que é uma coorte?",
-            opcoes: ["O total de jogadores", "Um tipo de gráfico de pizza", "Um grupo que começou no mesmo período"],
+            opcoes: ["O total de jogadores ativos em um dia", "Um tipo de gráfico de pizza", "Um grupo que começou no mesmo período"],
             certa: "Um grupo que começou no mesmo período",
             porque: "Comparar coortes mostra se os jogadores novos ficam mais que os antigos."
           },
           {
             texto: "O jogo passou de 1 milhão de downloads, mas quase ninguém volta. O que é o número de downloads?",
-            opcoes: ["A prova do sucesso", "A retenção", "Uma métrica de vaidade neste caso"],
+            opcoes: ["A melhor prova de que o jogo agrada", "A retenção", "Uma métrica de vaidade neste caso"],
             certa: "Uma métrica de vaidade neste caso",
             porque: "Ele não mostra se as pessoas gostaram."
           },
           {
             texto: "Você pensa em coletar a localização dos jogadores “para o futuro”. O que fazer?",
-            opcoes: ["Não coletar, porque não há uso definido", "Coletar e guardar", "Coletar sem avisar"],
+            opcoes: ["Não coletar, porque não há uso definido", "Coletar agora e decidir o uso depois", "Coletar sem avisar"],
             certa: "Não coletar, porque não há uso definido",
             porque: "A LGPD pede finalidade e coleta mínima."
           }
@@ -1084,13 +1091,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "No segundo dia, B está ganhando. Você encerra o teste?",
-            opcoes: ["Sim, já dá para decidir", "Sim, se o chefe gostar", "Não, espera a duração combinada"],
+            opcoes: ["Sim, já dá para decidir", "Sim, porque a tendência não costuma mudar", "Não, espera a duração combinada"],
             certa: "Não, espera a duração combinada",
             porque: "Parar cedo aumenta a chance de confundir acaso com efeito."
           },
           {
             texto: "O valor-p é baixo, mas a melhora é de 0,1 ponto e custa meses de trabalho. O que pesar?",
-            opcoes: ["Só o valor-p", "A relevância prática", "A cor do botão"],
+            opcoes: ["O valor-p, que já decide", "A relevância prática", "A cor do botão"],
             certa: "A relevância prática",
             porque: "Um efeito pode ser real e, mesmo assim, não valer o custo."
           },
@@ -1098,7 +1105,7 @@ const PRATICAS = {
             texto: "Quando não usar um teste A/B?",
             opcoes: [
               "Quando há duas versões",
-              "Quando a divisão é aleatória",
+              "Quando as duas versões têm só uma diferença entre elas",
               "Quando há poucos usuários ou a mudança pode causar dano"
             ],
             certa: "Quando há poucos usuários ou a mudança pode causar dano",
@@ -1149,14 +1156,14 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Um jogo de caminhada explodiu e, meses depois, perdeu muitos usuários. Qual pergunta ajuda mais?",
-            opcoes: ["O que mantinha o interesse no começo e o que mudou?", "De quem é a culpa?", "Qual era a cor do ícone?"],
+            opcoes: ["O que mantinha o interesse no começo e o que mudou?", "De quem é a culpa?", "Quantos downloads o jogo teve no mês de lançamento?"],
             certa: "O que mantinha o interesse no começo e o que mudou?",
             porque: "Contexto, novidade e conteúdo mudam com o tempo."
           },
           {
             texto: "Qual lição serve melhor ao projeto?",
             opcoes: [
-              "Copiar todas as mecânicas do caso",
+              "Usar as mesmas mecânicas do caso, porque elas já funcionaram com milhões de pessoas",
               "Mostrar progresso já no primeiro minuto, porque o caso perdeu usuários no início",
               "Fazer sucesso"
             ],
@@ -1212,19 +1219,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "A bola parece um balão. O que mudar para dar peso?",
-            opcoes: ["Deixar a velocidade constante", "Acelerar a queda e diminuir a altura a cada quique", "Aumentar o tamanho"],
+            opcoes: ["Manter a velocidade constante e repetir a mesma altura", "Acelerar a queda e diminuir a altura a cada quique", "Aumentar o tamanho"],
             certa: "Acelerar a queda e diminuir a altura a cada quique",
             porque: "O espaçamento entre os quadros é o que mostra o peso."
           },
           {
             texto: "O jogador aperta o botão de pulo. Qual antecipação funciona melhor?",
-            opcoes: ["Um segundo inteiro", "Depende só do estilo", "Muito curta, para o comando responder na hora"],
+            opcoes: ["Um segundo inteiro, para o movimento ficar bem claro", "Depende só do estilo", "Muito curta, para o comando responder na hora"],
             certa: "Muito curta, para o comando responder na hora",
             porque: "Se a animação demora, o controle parece travado."
           },
           {
             texto: "Uma pessoa sente enjoo com movimentos na tela. O que oferecer?",
-            opcoes: ["Mais efeitos", "Tela maior", "A opção de reduzir movimento"],
+            opcoes: ["Efeitos mais rápidos e curtos", "Tela maior", "A opção de reduzir movimento"],
             certa: "A opção de reduzir movimento",
             porque: "Troque deslocamentos grandes por mudanças suaves de opacidade."
           }
@@ -1278,13 +1285,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Aliados são verdes e inimigos são vermelhos. O que falta?",
-            opcoes: ["Um verde mais bonito", "Outra diferença, como forma ou ícone", "Mais inimigos"],
+            opcoes: ["Um verde mais bonito", "Outra diferença, como forma ou ícone", "Tons mais fortes das mesmas duas cores"],
             certa: "Outra diferença, como forma ou ícone",
             porque: "Muitas pessoas com daltonismo confundem essas duas cores."
           },
           {
             texto: "A transição do menu dura dois segundos. O que o jogador sente?",
-            opcoes: ["Mais imersão a cada vez", "Nada", "Demora, principalmente na décima vez"],
+            opcoes: ["Mais imersão a cada vez", "Curiosidade, porque a animação é bonita", "Demora, principalmente na décima vez"],
             certa: "Demora, principalmente na décima vez",
             porque: "Transições usadas o tempo todo precisam ser curtas ou puláveis."
           }
@@ -1338,19 +1345,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "A fumaça tem muitas camadas transparentes na tela inteira. Qual é o problema?",
-            opcoes: ["Overdraw: o mesmo ponto é desenhado várias vezes", "Falta de colisão", "Excesso de memória no disco"],
+            opcoes: ["Overdraw: o mesmo ponto é desenhado várias vezes", "Falta de colisão: as partículas atravessam o cenário", "Excesso de memória no disco"],
             certa: "Overdraw: o mesmo ponto é desenhado várias vezes",
             porque: "Use menos partículas, texturas melhores e áreas menores."
           },
           {
             texto: "O efeito é lindo, mas esconde o ataque do chefe. O que fazer?",
-            opcoes: ["Aumentar o brilho", "Reduzir ou deslocar o efeito", "Tirar o ataque"],
+            opcoes: ["Avisar no tutorial que o ataque existe", "Reduzir ou deslocar o efeito", "Tirar o ataque"],
             certa: "Reduzir ou deslocar o efeito",
             porque: "A informação do jogo vem antes do espetáculo."
           },
           {
             texto: "Por que evitar flashes fortes e repetidos?",
-            opcoes: ["Gastam bateria", "São difíceis de programar", "Podem provocar crises em pessoas com fotossensibilidade"],
+            opcoes: ["Deixam o efeito mais pesado para a placa de vídeo do jogador", "São difíceis de programar", "Podem provocar crises em pessoas com fotossensibilidade"],
             certa: "Podem provocar crises em pessoas com fotossensibilidade",
             porque: "Ofereça a opção de reduzir flashes e avise antes."
           }
@@ -1403,13 +1410,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Qual gênero sofre menos com a latência?",
-            opcoes: ["Luta", "Estratégia por turnos", "Ritmo"],
+            opcoes: ["Luta entre dois jogadores", "Estratégia por turnos", "Ritmo"],
             certa: "Estratégia por turnos",
             porque: "Quando não há reação imediata, o atraso quase não aparece."
           },
           {
             texto: "O serviço saiu do ar, e você perdeu o acesso ao jogo. Que tema da aula isso ilustra?",
-            opcoes: ["Propriedade do jogo", "Ray tracing", "Resolução"],
+            opcoes: ["Propriedade do jogo", "Ray tracing", "Qualidade da imagem"],
             certa: "Propriedade do jogo",
             porque: "Na nuvem, o jogador depende do serviço, do contrato e do catálogo."
           }
@@ -1464,13 +1471,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "A equipe tem três pessoas e quer lançar em cinco plataformas. O que recomendar?",
-            opcoes: ["Lançar em todas no mesmo dia", "Escolher por sorteio", "Lançar onde está o público e portar depois"],
+            opcoes: ["Lançar em todas no mesmo dia", "Começar pela plataforma com a maior tela", "Lançar onde está o público e portar depois"],
             certa: "Lançar onde está o público e portar depois",
             porque: "Cada plataforma traz testes, certificação e suporte."
           },
           {
             texto: "A loja reprovou o jogo na certificação. O que isso significa?",
-            opcoes: ["O jogo é ruim", "Algum requisito técnico da plataforma não foi cumprido", "O preço está errado"],
+            opcoes: ["A avaliação dos jogadores ficou abaixo do mínimo", "Algum requisito técnico da plataforma não foi cumprido", "O preço está errado"],
             certa: "Algum requisito técnico da plataforma não foi cumprido",
             porque: "Leia os requisitos antes de começar o port."
           }
@@ -1532,13 +1539,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "A geração de quadros mostra 120 na tela, mas o jogo calcula 60. Como fica a resposta ao comando?",
-            opcoes: ["Igual à de 120 reais", "Próxima da de 60, com algum atraso a mais", "Mais rápida que a de 120"],
+            opcoes: ["Igual à de 120, porque a tela mostra 120", "Próxima da de 60, com algum atraso a mais", "Mais rápida que a de 120"],
             certa: "Próxima da de 60, com algum atraso a mais",
             porque: "A imagem fica mais fluida, mas o comando não é lido mais vezes."
           },
           {
             texto: "Para um computador de entrada, o que ajustar primeiro?",
-            opcoes: ["Desligar o ray tracing e usar upscaling", "Ligar o path tracing", "Aumentar a resolução interna"],
+            opcoes: ["Desligar o ray tracing e usar upscaling", "Aumentar a qualidade das sombras e reflexos", "Aumentar a resolução interna"],
             certa: "Desligar o ray tracing e usar upscaling",
             porque: "Dê a escolha ao jogador, com opções claras no menu."
           }
@@ -1602,7 +1609,7 @@ const PRATICAS = {
             texto: "A GPU é o gargalo. O que tentar primeiro?",
             opcoes: [
               "Simplificar a IA dos inimigos",
-              "Reduzir o número de scripts",
+              "Reduzir o número de scripts que rodam por quadro",
               "Reduzir a resolução ou a qualidade das sombras"
             ],
             certa: "Reduzir a resolução ou a qualidade das sombras",
@@ -1679,7 +1686,7 @@ const PRATICAS = {
           },
           {
             texto: "O gerador criou 500 níveis, todos parecidos. O que falta?",
-            opcoes: ["Regras que criem variedade e intenção", "Mais níveis", "Um computador melhor"],
+            opcoes: ["Regras que criem variedade e intenção", "Mais níveis, até surgirem alguns diferentes", "Um computador melhor"],
             certa: "Regras que criem variedade e intenção",
             porque: "Quantidade não substitui design."
           }
@@ -1742,7 +1749,7 @@ const PRATICAS = {
           {
             texto: "Qual regra funciona melhor?",
             opcoes: [
-              "Use IA com bom senso",
+              "Cada pessoa usa IA como preferir, desde que o resultado fique bom",
               "É proibido falar de IA",
               "Todo conteúdo feito com IA é revisado por uma pessoa e registrado"
             ],
@@ -1751,7 +1758,7 @@ const PRATICAS = {
           },
           {
             texto: "O personagem com IA disse algo ofensivo a um jogador. De quem é a responsabilidade?",
-            opcoes: ["Do estúdio que publicou", "Do personagem", "Do jogador"],
+            opcoes: ["Do estúdio que publicou", "Do jogador que fez a pergunta", "Do jogador"],
             certa: "Do estúdio que publicou",
             porque: "Por isso existem limites, filtros e testes antes do lançamento."
           }
@@ -1794,19 +1801,19 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Um projeto diz que o NFT permite usar a espada em qualquer jogo. O que verificar?",
-            opcoes: ["Se os outros jogos aceitam e programaram a espada", "Se a espada é bonita", "Se o preço subiu"],
+            opcoes: ["Se os outros jogos aceitam e programaram a espada", "Se o preço da espada subiu nos últimos meses", "Se o preço subiu"],
             certa: "Se os outros jogos aceitam e programaram a espada",
             porque: "O registro prova a posse do token, mas não obriga outro jogo a reconhecê-lo."
           },
           {
             texto: "Toda a renda do estúdio vem de uma única plataforma. Qual é o risco?",
-            opcoes: ["Ter público demais", "Uma mudança de regra pode derrubar a renda", "Aprender uma linguagem nova"],
+            opcoes: ["O público pode crescer rápido demais", "Uma mudança de regra pode derrubar a renda", "Aprender uma linguagem nova"],
             certa: "Uma mudança de regra pode derrubar a renda",
             porque: "Mantenha contato com a comunidade também fora dela."
           },
           {
             texto: "O público da experiência inclui crianças. O que vem primeiro?",
-            opcoes: ["Mais itens pagos", "Mais anúncios", "Segurança no bate-papo e nas compras"],
+            opcoes: ["Itens pagos exclusivos para a idade", "Mais anúncios", "Segurança no bate-papo e nas compras"],
             certa: "Segurança no bate-papo e nas compras",
             porque: "Conheça as ferramentas de moderação da plataforma e o ECA Digital."
           }
@@ -1851,13 +1858,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "O que significa LTS no nome de uma versão?",
-            opcoes: ["Suporte por mais tempo, com foco em estabilidade", "Versão só para testes", "Versão mais bonita"],
+            opcoes: ["Suporte por mais tempo, com foco em estabilidade", "Versão só para testes", "Versão mais recente, com todos os recursos novos"],
             certa: "Suporte por mais tempo, com foco em estabilidade",
             porque: "Para um projeto com prazo, a estabilidade costuma valer mais do que a novidade."
           },
           {
             texto: "Como provar que a tecnologia melhorou o jogo?",
-            opcoes: ["Mostrar o código", "Dizer que é moderna", "Comparar o antes e o depois com o mesmo teste"],
+            opcoes: ["Mostrar um vídeo bonito da versão nova do jogo", "Dizer que é moderna", "Comparar o antes e o depois com o mesmo teste"],
             certa: "Comparar o antes e o depois com o mesmo teste",
             porque: "É essa evidência que a entrega E2 pede."
           }
