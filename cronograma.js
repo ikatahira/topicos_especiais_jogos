@@ -3,7 +3,15 @@
 // (R) indica reposição aos sábados, ainda sujeita a confirmação.
 const CRONOGRAMA = {
   ano: 2027,
-  slides: "https://canva.link/jz4pzedli9j9024", // link público de visualização dos slides
+  slides: "https://www.canva.com/design/DAHe3Bw6M30/sEgJ7grWjpmEASgWM1zSKg/view", // link público de visualização dos slides
+  // Número do slide de abertura de cada aula no Canva, da aula 1 em diante.
+  // Se você inserir ou apagar slides no Canva, atualize os números daqui para a frente.
+  aberturas: [
+    12, 25, 36, 41, 44, 53, 56, 59, 62, 80,
+    83, 92, 121, 124, 127, 130, 133, 136, 139, 142,
+    144, 146, 171, 182, 185, 199, 211, 214, 217, 220,
+    232, 235, 238, 242, 244, 246, 248, 250, 252, 254
+  ],
   turmas: ["Manhã"],
   aulas: {
     1: ["18/02"],
@@ -50,7 +58,7 @@ const CRONOGRAMA = {
 };
 
 (function () {
-  const { ano, slides, turmas, aulas } = CRONOGRAMA;
+  const { ano, slides, aberturas, turmas, aulas } = CRONOGRAMA;
 
   document.querySelectorAll("[data-aula]").forEach(function (el) {
     const datas = aulas[el.dataset.aula];
@@ -59,7 +67,9 @@ const CRONOGRAMA = {
 
   document.querySelectorAll("[data-slides]").forEach(function (el) {
     if (!slides) return;
-    el.href = slides;
+    // data-slides="3" abre os slides já na aula 3. Vazio, abre no começo.
+    const slide = aberturas[Number(el.dataset.slides) - 1];
+    el.href = slides + (slide ? "#" + slide : "");
     el.hidden = false;
   });
 
